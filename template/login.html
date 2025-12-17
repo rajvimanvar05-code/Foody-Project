@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+ {% block body %}
+
+
+  <!-- book section -->
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2 style="color: aliceblue;">
+          Login
+        </h2>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form_container">
+            
+            <form action="/login/" method="post">
+                              {% csrf_token %}
+             <div class="form-group">
+                  <label class="text-black" for="uname" style="color: aliceblue;">User Name</label>
+                  <input type="text" class="form-control" id="uname" name="uname">
+             </div>
+             <div class="form-group">
+                  <label class="text-black" for="pwd" style="color: aliceblue;">Password</label>
+                  <input type="password" class="form-control" id="pwd" name="pass1">
+             </div>
+
+             
+              <div class="btn_box">
+                <button>
+                  Login
+                </button>
+              </div>
+            </form>
+            <br>
+            <h5 style="color: aliceblue;">Don't have an account?, <a href="/register/">Click Here</a></h5>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="map_container ">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end book section -->
+{% endblock body %}

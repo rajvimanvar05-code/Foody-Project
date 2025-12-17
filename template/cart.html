@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block body %}
+
+<section class="food_section layout_padding" >
+  <div class="container">
+    <h2 style="color:white;">Your Cart</h2>
+
+    {% if items|length > 0 %}
+      <div class="row">
+        {% for item in items %}
+        <div class="col-md-4 mb-4">
+          <div class="box text-center">
+            <img src="{{ item.product.pimage.url }}" style="height:200px;">
+            <h5>{{ item.product.pname }}</h5>
+            <p>₹ {{ item.product.pprice }}</p>
+
+            <a href="/remove-from-cart/{{ item.id }}/"
+               class="btn btn-danger btn-sm">
+              Remove
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="row mt-5">
+        <div class="col-12 text-center">
+          <div class="user_option">
+            <a href="/checkout/" class="order_online">
+              Proceed to Checkout
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+    {% else %}
+      <p style="color:white;">Your cart is empty 😔</p>
+      <a href="/menu/" class="btn btn-warning">Continue Shopping</a>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

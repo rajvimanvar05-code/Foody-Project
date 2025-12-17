@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block body %}
+
+<div class="container-fluid py-5">
+  <div class="container py-5">
+
+    <h2 class="text-center text-light mb-5">Checkout</h2>
+
+    <form method="POST" action="{% url 'place_order' %}">
+      {% csrf_token %}
+      <div class="row g-5">
+
+        <!-- LEFT : BILLING DETAILS -->
+        <div class="col-lg-7">
+
+          <div class="bg-dark p-4 rounded">
+            <h4 class="text-light mb-4">Billing Details</h4>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="text-light">First Name</label>
+                <input type="text" class="form-control" name="first_name" required>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="text-light">Last Name</label>
+                <input type="text" class="form-control" name="last_name" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="text-light">Address</label>
+              <input type="text" class="form-control" name="address" required>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="text-light">City</label>
+                <input type="text" class="form-control" name="city" required>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="text-light">Pincode</label>
+                <input type="text" class="form-control" name="pincode" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="text-light">Mobile</label>
+              <input type="tel" class="form-control" name="mobile" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="text-light">Email</label>
+              <input type="email" class="form-control" name="email" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="text-light">Order Notes (optional)</label>
+              <textarea class="form-control" rows="4" name="notes"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT : ORDER SUMMARY -->
+        <div class="col-lg-5">
+
+          <div class="bg-dark p-4 rounded text-light">
+
+            <h4 class="mb-4">Your Order</h4>
+
+            <table class="table table-dark table-borderless">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th class="text-end">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                {% for item in items %}
+                <tr>
+                  <td>{{ item.product.pname }}</td>
+                  <td class="text-end">₹{{ item.product.pprice }}</td>
+                </tr>
+                {% endfor %}
+
+                <tr class="border-top">
+                  <td><strong>Subtotal</strong></td>
+                  <td class="text-end"><strong>₹{{ total }}</strong></td>
+                </tr>
+
+                <tr>
+                  <td>Shipping</td>
+                  <td class="text-end">₹50</td>
+                </tr>
+
+                <tr class="border-top">
+                  <td><strong>Total</strong></td>
+                  <td class="text-end">
+                    <strong>₹{{ total|add:"50" }}</strong>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+
+            <!-- PAYMENT -->
+            <div class="mt-4">
+              <h5>Select Payment Method</h5>
+
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" value="COD" required>
+                <label class="form-check-label">Cash on Delivery</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" value="UPI">
+                <label class="form-check-label">UPI / GPay</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment" value="Card">
+                <label class="form-check-label">Debit / Credit Card</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 mt-4 py-2">
+              Place Order
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+
+  <!-- about section -->
+
+  <section class="about_section layout_padding">
+    <div class="container  ">
+
+      <div class="row">
+        <div class="col-md-6 ">
+          <div class="img-box">
+            <img src="{% static 'images/about-img.png' %}" alt="">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="detail-box">
+            <div class="heading_container">
+              <h2>
+                Crafted with Cravings
+              </h2>
+            </div>
+            <p>
+              It all started with late-night cravings, endless conversations, and a serious love for donuts. Somewhere between midnight thoughts and sugar-coated dreams, our little donut world came to life. We believe donuts should be soft, sweet, and memorable — the kind you think about long after the last bite. From classic glazes to fun, mood-lifting flavors, every donut is made with care, creativity, and a little magic. This is our happy place — baked fresh, sprinkled with love, and made to turn ordinary days into sweet moments.
+
+            </p>
+            <a href="">
+              Read More
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end about section -->
+{% endblock body %}
